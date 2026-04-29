@@ -1,0 +1,16 @@
+.dataTables_wrapper { overflow: hidden; background: rgb(255, 255, 255); }
+.dataTables_wrapper .dataTables_length { float: left; color: rgb(38, 50, 56); margin-left: 215px; margin-bottom: 10px; margin-top: 20px; font-weight: 300 !important; font-size: 0px !important; }
+.dataTables_wrapper .dataTables_filter { float: left; color: rgb(38, 50, 56); position: absolute; margin-top: 20px; margin-left: 20px; font-size: 0px !important; }
+.dataTables_wrapper .dataTables_filter input { margin-left: 0.5em; color: rgb(38, 50, 56); padding-left: 38px; font-weight: 300; font-size: 14px; border: 1px solid rgb(221, 221, 221); border-radius: 2px; height: 36px; width: 226px; background: url("../images/icons/magnifier-tool.svg") left 7px center / 16px 16px no-repeat scroll rgb(255, 255, 255); }
+.table-bordered { border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+div.dataTables_wrapper div.dataTables_filter label { font-size: 0px; }
+div.dataTables_wrapper div.dataTables_length select { width: auto !important; }
+.dataTables_wrapper .dataTables_length > label > select { width: 55px; height: 36px; border: 1px solid rgb(221, 221, 221); border-radius: 2px; font-size: 13px; padding-left: 15px; margin-left: 15px; }
+div.dataTables_wrapper div.dataTables_length label { font-size: 0px; }
+div.dataTables_wrapper div.dataTables_paginate { margin-right: 20px !important; }
+table.dataTable thead th, table.dataTable tfoot th { text-transform: none; }
+.table-bordered > tbody > tr > td, .table-bordered > tbody > tr > th, .table-bordered > tfoot > tr > td, .table-bordered > tfoot > tr > th, .table-bordered > thead > tr > td, .table-bordered > thead > tr > th { border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+table.dataTable.table-condensed .sorting::after, table.dataTable.table-condensed .sorting_asc::after, table.dataTable.table-condensed .sorting_desc::after { display: none; }
+table.dataTable tbody th, table.dataTable tbody td { padding: 10px 0px 10px 25px !important; }
+.dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover { background-color: rgb(61, 70, 90) !important; }
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover { background-color: rgb(61, 70, 90) !important; }

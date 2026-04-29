@@ -1,0 +1,309 @@
+.locationBox{
+    font-size: 15px;
+    display: inline-block;
+    width: 605px;
+}
+
+.locationBox select{
+    border-radius: 20px;
+    font-size: 13px;
+    padding-left: 10px;
+}
+
+.locationBox.user{
+    font-size: 15px;
+    display: inline-block;
+    width: 605px;
+}
+
+.locationBox.user select{
+    border-radius: 20px;
+    font-size: 13px;
+    padding-left: 10px;
+}
+
+.select2{
+    background: white;
+}
+
+#calendar{
+    position: relative;
+    margin-bottom: 15px;
+}
+
+#calendar.vnc{
+    width: 400px;
+}
+
+#calendar.locked{
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.fc-left{
+    margin-top: 10px;
+}
+.fc-left h2{
+    font-size: 15px!important;
+    font-weight: 600!important;
+    color: #3d465a!important;
+    margin-bottom: 0px!important;
+    text-transform: uppercase!important;
+}
+
+.calendarBox{
+    background-color: white;
+    border-radius: 8px;
+    z-index: 1;
+    position: relative;
+    padding: 20px;
+}
+
+.fc-license-message{display:none;}
+
+.fc-event{
+    margin-top: 5px;
+    border-radius: 6px!important;
+    box-shadow: 0 1px 4px 0 rgba(197, 197, 197, 0.3) !important;
+    padding-left: 0px !important;
+    font-size: 14px;
+    cursor: pointer;
+    transiton: all .3s;
+}
+
+.fc-head{
+    background: #f5f5f5 !important;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.fc-event:hover{
+    color: rgba(61, 70, 90, 0.8) !important;
+    box-shadow: 0 1px 8px 0 rgba(197, 197, 197, 0.5) !important;
+}
+
+.fc-title{
+    font-size: 11px;
+    padding-left: 0px!important;
+}
+
+.fc-today-button{
+    color: #3d465a!important;
+    font-weight: 700;
+    border-radius: 8px!important;
+    background: white!important;
+}
+
+.fc-next-button, .fc-prev-button{
+    background: white!important;
+    color: #3d465a!important;
+}
+
+.fc-toolbar{
+    padding-right: 10px;
+    padding-top: 10px;
+}
+
+.fc-icon{
+    color: #3d465a!important;
+}
+
+.fc-timeline-event.fc-not-start .fc-title:before, .fc-body .fc-time-area .fc-following:before{
+    display: none!important;
+}
+.fc-ltr .fc-timeline-event .fc-title{
+    margin-left: 0px!important;
+}
+
+.default{
+    color: #3d465a!important;
+    background-color: #ffffff!important;
+    border: 1px solid #adadad!important;
+}
+.default.orientation{
+    background-color: #e0e0e0 !important;
+}
+.different-location{
+    border: 1px solid #f9aaaa !important;
+}
+.extra-work.orientation{
+    background-color: #ebdfdf !important;
+}
+.extra-work{
+    background-color: #ffdcdc !important;
+}
+.public-event{
+    background-color: #a3b2ff !important;
+}
+.public-event.orientation{
+    background-color: #a5abcc !important;
+}
+.public-event.extra-work{
+    background-color: #bee6ba !important;
+}
+.public-event.extra-work.orientation{
+    background-color: #f9fcbf !important;
+}
+.special-event.sickleave {
+    background-color: #f9aaaa!important;
+    border: 1px solid #f9aaaa!important;
+}
+.special-event.nzp {
+    background-color: #f9e3aa !important;
+    border: 1px solid #f9e3aa!important;
+}
+.special-event.vacation {
+    background-color: #95cbb3!important;
+    border: 1px solid #95cbb3 !important;
+}
+.completed .fc-time {
+    position: relative!important;
+    font-weight: normal!important;
+    color: #fff!important;
+    background-color: #4d886d!important;
+    border-radius: 50%!important;
+    padding: 1px!important;
+}
+
+.special-event .fc-time{
+    display: none!important;
+}
+.fc-timeline-event .fc-time{
+    font-size: 8px !important;
+    line-height: 20px !important;
+    text-align: center !important;
+    width: 20px !important;
+}
+.fc-event .fc-bg{
+    background: none!important;
+}
+
+.fc-not-end{
+    border-top-right-radius: 0px!important;
+    border-bottom-right-radius: 0px!important;
+    border-right: 1px solid red!important;
+}
+.fc-not-start{
+    border-top-left-radius: 0px!important;
+    border-bottom-left-radius: 0px!important;
+    border-left: 1px solid red!important;
+}
+
+.qtip{
+    font-size: 12px!important;
+    border: 1px white solid !important;
+    padding: 5px 2px;
+    border-radius: 8px;
+    background-color: #ffffff!important;
+    -webkit-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.25)!important;
+    -moz-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.25)!important;
+    box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.25)!important;
+}
+
+.qtip-default {
+    background-color: #ffffff;
+    color: #555;
+}
+
+.qtip-default .qtip-titlebar, .qtip-content {
+    background-color: #ffffff!important;
+    border-radius: 8px!important;
+}
+
+.qtip-content{
+    background-color: white!important;
+    border-radius: 8px!important;
+}
+
+.fc-timeline .fc-divider{
+    width: 0px!important;
+}
+.fc-content{
+    /*width: 100%!important;*/
+    display: flex;
+    flex-direction: row;
+    align-content: center!important;
+    justify-content: space-evenly!important;
+    align-items: center!important;
+    overflow: scroll;
+}
+
+.fc-time-area .fc-slats .fc-minor{
+    border: none!important;
+    cursor: pointer;
+}
+
+.fc-widget-content .fc-cell-text{
+    font-size: 12px!important;
+    font-weight: bold;
+}
+.fc-highlight{
+    background: none!important;
+}
+.fc-timeline .fc-cell-content{
+    text-overflow: ellipsis!important;
+}
+.fc-timeline .fc-cell-text{
+    font-size: 11px!important;
+}
+.fc-unthemed td.fc-today{
+    background: #ffffff!important;
+}
+.fc-resource-area .fc-rows tr .fc-widget-content:first-child{
+    cursor: pointer!important;
+}
+
+#calendar.calendarUser .fc-resource-area .fc-rows tr .fc-widget-content:first-child{
+    cursor: default!important;
+}
+.fc-cell-text a{
+    color: #3d465a!important;
+}
+.fc-cell-text.hover{
+    transition: all .3s;
+}
+.fc-cell-text.hover:hover{
+    opacity: 0.7;
+}
+
+/*@media screen and (max-width: 1600px){*/
+/*    .fc-title{*/
+/*        font-size: 8px;*/
+/*    }*/
+/*    .fc-timeline-event .fc-time{*/
+/*        font-size: 9px !important;*/
+/*    }*/
+/*}*/
+.hide-date .fc-right{
+    display: none!important;
+}
+.dateBox{
+    font-size: 14px;
+    font-weight: 200;
+}
+
+.fc-timeline-event.absence::before,
+.fc-timeline-event.absence::after {
+    content: ""; /* Empty content for pseudo-elements */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 108%;
+    height: 100%;
+    background: none;
+    border-top: 2px solid red; /* Adjust thickness and color */
+    transform: rotate(24deg); /* Diagonal line */
+    transform-origin: top left;
+    pointer-events: none; /* Allows clicks to pass through */
+}
+
+.fc-timeline-event.absence::after {
+    transform: rotate(-24deg);
+    bottom: 0px;
+    border-bottom: 2px solid red;
+    border-top: none;
+    top: auto;
+    transform-origin: bottom left;
+}
+

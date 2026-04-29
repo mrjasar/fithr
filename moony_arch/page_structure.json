@@ -1,0 +1,275 @@
+{
+  "external_scripts": [
+    "https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js",
+    "https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js",
+    "https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js",
+    "https://moony.si/cdn/select2/dist/js/select2.min.js",
+    "https://moony.si/cdn/jodit-3.2.46/build/jodit.min.js",
+    "https://moony.si/cdn/DataTables-1.10.9/media/js/jquery.dataTables.min.js",
+    "https://moony.si/cdn/DataTables-1.10.9/media/js/jquery.dataTables.js",
+    "https://moony.si/cdn/DataTables-1.10.9/extensions/Responsive/js/dataTables.responsive.min.js",
+    "https://moony.si/cdn/daterangepicker/moment.js",
+    "https://moony.si/cdn/daterangepicker/daterangepicker.js",
+    "https://moony.si/apis/toastr/build/toastr.min.js",
+    "https://moony.si/apis/jquery-timepicker-1.3.5/jquery.timepicker.min.js",
+    "https://moony.si/library/js/parsley.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/locale/sl.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/fullcalendar-scheduler/1.9.3/scheduler.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.21.0/moment.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/qtip2/3.0.3/basic/jquery.qtip.js",
+    "https://moony.si/cdn/dropzone/dropzone.js",
+    "https://moony.si/library/js/admin.js?revision=1777459266"
+  ],
+  "stylesheets": [
+    "https://fonts.googleapis.com/css?family=Muli:400,600&display=swap",
+    "https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css",
+    "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css",
+    "https://moony.si/cdn/line-awesome/css/line-awesome-font-awesome.css",
+    "https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css",
+    "https://moony.si/cdn/daterangepicker/daterangepicker.css",
+    "https://moony.si/library/css/dragula.min.css",
+    "https://moony.si/library/css/custom_kanban.css",
+    "https://moony.si/cdn/dropzone/basic.css",
+    "https://moony.si/cdn/dropzone/dropzone.css",
+    "https://moony.si/library/css/admin.css?revision=1777459266",
+    "https://moony.si/library/css/modal.css?revision=1777459266",
+    "https://moony.si/library/css/datatable_custom.css",
+    "https://moony.si/cdn/select2/dist/css/select2.min.css",
+    "https://moony.si/library/css/print.min.css",
+    "https://moony.si/cdn/jodit-3.2.46/build/jodit.min.css",
+    "https://moony.si/cdn/DataTables-1.10.9/media/css/jquery.dataTables.css",
+    "https://moony.si/cdn/DataTables-1.10.9/media/css/dataTables.bootstrap.min.css",
+    "https://moony.si/apis/toastr/build/toastr.css",
+    "https://moony.si/apis/jquery-timepicker-1.3.5/jquery.timepicker.min.css",
+    "https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.css",
+    "https://cdnjs.cloudflare.com/ajax/libs/fullcalendar-scheduler/1.9.3/scheduler.css",
+    "https://cdnjs.cloudflare.com/ajax/libs/qtip2/3.0.3/basic/jquery.qtip.css"
+  ],
+  "nav_links": [
+    {
+      "text": "",
+      "href": "https://moony.si/admin/index/index"
+    },
+    {
+      "text": "Nadzorna plošča",
+      "href": "https://moony.si/admin/index/index"
+    },
+    {
+      "text": "Časovni sledilnik",
+      "href": "https://moony.si/admin/timetracker/index"
+    },
+    {
+      "text": "Planer",
+      "href": "https://moony.si/admin/schedule/planer"
+    },
+    {
+      "text": "Arhiv",
+      "href": "https://moony.si/admin/archive/index"
+    },
+    {
+      "text": "Poročila o delu",
+      "href": "https://moony.si/admin/workreports/index"
+    },
+    {
+      "text": "Evidenca",
+      "href": "https://moony.si/admin/hours/index"
+    },
+    {
+      "text": "Zaposleni",
+      "href": "https://moony.si/admin/users/employees"
+    },
+    {
+      "text": "Email obvestila",
+      "href": "https://moony.si/admin/notifications/index"
+    },
+    {
+      "text": "Obvestila",
+      "href": "https://moony.si/tips"
+    },
+    {
+      "text": "Kvota ur",
+      "href": "https://moony.si/admin/quota/index"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "Šifranti",
+      "href": "#"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "Lokacije",
+      "href": "https://moony.si/admin/codelists/locations"
+    },
+    {
+      "text": "Objekti",
+      "href": "https://moony.si/admin/codelists/facility"
+    },
+    {
+      "text": "Fond ur",
+      "href": "https://moony.si/admin/codelists/fonds"
+    },
+    {
+      "text": "Delovna mesta",
+      "href": "https://moony.si/admin/codelists/employee-roles"
+    },
+    {
+      "text": "Podpisniki",
+      "href": "https://moony.si/admin/codelists/signature-roles"
+    },
+    {
+      "text": "Kompetence",
+      "href": "https://moony.si/admin/codelists/knowledges"
+    },
+    {
+      "text": "Oprema",
+      "href": "https://moony.si/admin/codelists/equipments"
+    },
+    {
+      "text": "Prazniki",
+      "href": "https://moony.si/admin/codelists/holidays"
+    },
+    {
+      "text": "Arhiv uporabnikov",
+      "href": "https://moony.si/admin/codelists/archives"
+    },
+    {
+      "text": "Zgodovina prijav",
+      "href": "https://moony.si/admin/index/access-log"
+    },
+    {
+      "text": "Nastavitve",
+      "href": "https://moony.si/admin/companies/view/46bd4e7e-b579-4eaa-87f8-5b30e209bde4"
+    }
+  ],
+  "content_structure": {
+    "breadcrumb": "DOMOV >EVIDENCA UR",
+    "pageTitle": "",
+    "tableHeaders": [
+      "Evidenca ur - 2026/0420232024202520262026JanuarFebruarMarecAprilMajJunijJulijAvgustSeptemberOktoberNovemberDecemberAprilIZBERI"
+    ],
+    "tables": [
+      {
+        "id": "table",
+        "classes": [
+          "table",
+          "table-striped",
+          "table-bordered",
+          "table-condensed",
+          "table-full",
+          "table-full-small",
+          "dataTable",
+          "no-footer",
+          "dtr-inline",
+          "hover"
+        ],
+        "columns": [
+          "ID",
+          "Ime in priimek",
+          "Kadrovska številka",
+          "Delovno mesto",
+          "Št.ur v mesecu"
+        ]
+      }
+    ]
+  },
+  "modals": [
+    {
+      "id": "NewEmployeeHoursModal",
+      "title": "Izpis ur zaposlenih×",
+      "fields": [
+        {
+          "name": "Start",
+          "type": "text"
+        },
+        {
+          "name": "End",
+          "type": "text"
+        }
+      ],
+      "scripts": []
+    },
+    {
+      "id": "DeleteModel",
+      "title": "Izbriši izbrani element×",
+      "fields": [
+        {
+          "name": "DeleteID",
+          "type": "hidden"
+        },
+        {
+          "name": "DeleteTable",
+          "type": "hidden"
+        },
+        {
+          "name": "DeleteLocation",
+          "type": "hidden"
+        },
+        {
+          "name": "HardDelete",
+          "type": "hidden"
+        },
+        {
+          "name": "deleteElement",
+          "type": "hidden"
+        }
+      ],
+      "scripts": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "",
+      "action": "",
+      "method": "get",
+      "fields": [
+        {
+          "name": "",
+          "type": "search"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "action": "https://moony.si/admin/users/downloadEmployeesExcel",
+      "method": "POST",
+      "fields": [
+        {
+          "name": "Start",
+          "type": "text"
+        },
+        {
+          "name": "End",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "ajax_endpoints": [
+    "https://moony.si/delete.php",
+    "https://moony.si/upload.php",
+    "https://moony.si/application/ajax/admin/notificationsMarkAsRead.php",
+    "/application/ajax/admin/refreshNotif.php"
+  ],
+  "inline_scripts_preview": [
+    "document.getElementById('btn-notifications').addEventListener('click', function () {\n                document.getElementById('notifications-panel').classList.add('open');\n            });\n\n            document.getElementById('close-panel').addEventListener('click', function () {\n                document.getElementById('notifications-panel').classList.remove('open');\n            });",
+    "document.addEventListener('click', function (e) {\n                const panel = document.getElementById('notifications-panel');\n                const button = document.getElementById('btn-notifications');\n\n                if (!panel.contains(e.target) && !button.contains(e.target)) {\n                    panel.classList.remove('open');\n                }\n            });",
+    "// TAB SWITCH\n            document.querySelectorAll('.tab').forEach(tab => {\n                tab.addEventListener('click', function () {\n                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));\n                    document.querySelectorAll('.tab-content1').forEach(c => c.classList.remove('active'));\n\n                    this.classList.add('active');\n                    document.getElementById('tab-' + this.dataset.tab).classList.add('active');\n                });\n            });\n\n            // CLOSE PANEL\n            document.getElementById('close-pane",
+    "$(document).ready(function () {\n        $('.table').DataTable({\n            initComplete: function() {\n                $(this.api().table().container()).find('input').parent().wrap('<form>').parent().attr('autocomplete', 'off');\n            },\n            \"order\": [0, 'desc'],\n            \"info\": false,\n            \"language\": {\n                \"emptyTable\": \"V tabeli ni zapisov\",\n                \"paginate\": {\n                    next: '&#8594;', // or '→'\n                    previous: '&#8592;' // or '←' \n                }\n            },\n            \"pageLength\": 50,\n        });\n    });",
+    "$('.select2').select2({\n        minimumResultsForSearch: Infinity\n    });",
+    "$(\"#fileUpload\").dropzone({\n                                                                url: \"https://moony.si/upload.php\",\n                                                                addRemoveLinks: true,\n                                                                sending: function (file, xhr, formData) {\n                                                                    formData.append('ProductID', '');\n                                                                    setImageToPreview(file.name, 'https://moony.si', '');\n                                                        ",
+    "$(\".joditEditor\").each(function (i, obj) {\n            new Jodit(obj, {\n                placeholder: '',\n                \"askBeforePasteHTML\": true,\n                \"askBeforePasteFromWord\": true,\n                \"askBeforePasteHTML\": false,\n                \"toolbarButtonSize\": \"big\",\n                zIndex: 100,\n                removeButtons: [\n                    \"source\",\n                    \"brush\",\n                    \"image\"\n                ],\n                buttons: ['bold', 'italic', '|', 'ul', 'ol', '|', 'font', 'fontsize', 'paragraph', '|', 'link', '|', 'left', 'center', 'right', 'j",
+    "$('.timestamp').daterangepicker({\n                \"singleDatePicker\": true,\n                /*\"timePicker\": true,\n                 \"timePicker24Hour\": true,*/\n                \"locale\": {\n                    \"format\": \"DD.MM.YYYY\",\n                    \"daysOfWeek\": [\n                        \"Ned\",\n                        \"Pon\",\n                        \"Tor\",\n                        \"Sre\",\n                        \"Čet\",\n                        \"Pet\",\n                        \"Sob\"\n                    ],\n                    \"monthNames\": [\n                        \"Januar\",\n                        ",
+    "function loadNotifications() {\n        $.post(\"/application/ajax/admin/refreshNotif.php\", {}, function (data, status) {\n\n            if (status == \"success\") {\n\n                var tagClass = data.tagClass;\n\n                $(\"#tagClass\").removeClass(\"tag-green tag-red\").addClass(tagClass);\n                $(\"#notifCount\").text(data.notifCount);\n\n                $(\"#notification-list\").html(data.notificationList);\n                $(\"#archive-list\").html(data.archiveList);\n\n            }\n        }, \"json\");\n    }\n\n    setInterval(loadNotifications, 10000);"
+  ]
+}

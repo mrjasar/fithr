@@ -1,0 +1,62 @@
+{
+  "app": { "name": "Moony", "title": "Moony | admin" },
+  "auth": {
+    "loginTitle": "Prijava",
+    "email": "Email",
+    "password": "Geslo",
+    "submit": "Prijava",
+    "invalid": "Napačen email ali geslo."
+  },
+  "nav": {
+    "dashboard": "Nadzorna plošča",
+    "timetracker": "Časovni sledilnik",
+    "planer": "Planer",
+    "archive": "Arhiv",
+    "workreports": "Poročila o delu",
+    "evidenca": "Evidenca",
+    "employees": "Zaposleni",
+    "emailNotifications": "Email obvestila",
+    "tips": "Obvestila",
+    "quota": "Kvota ur",
+    "codelists": "Šifranti",
+    "locations": "Lokacije",
+    "facilities": "Objekti",
+    "fonds": "Fond ur",
+    "jobRoles": "Delovna mesta",
+    "signatureRoles": "Podpisniki",
+    "knowledges": "Kompetence",
+    "equipment": "Oprema",
+    "holidays": "Prazniki",
+    "userArchive": "Arhiv uporabnikov",
+    "accessLog": "Zgodovina prijav",
+    "settings": "Nastavitve",
+    "logout": "Odjava"
+  },
+  "dashboard": {
+    "greeting": "Zdravo, {name}!",
+    "lastLogin": "Zadnja prijava",
+    "totalEmployees": "Št. vseh zaposlenih",
+    "atWork": "Št. zaposlenih na delu",
+    "byLocation": "Pregled po lokacijah",
+    "columns": {
+      "location": "Lokacija",
+      "employee": "Zaposlen",
+      "status": "Status",
+      "arrival": "Prihod",
+      "break": "Odmor",
+      "departure": "Odhod"
+    }
+  },
+  "status": { "present": "Prisoten", "absent": "Odsoten" },
+  "common": {
+    "search": "Iskanje",
+    "noRows": "V tabeli ni zapisov",
+    "save": "SHRANI",
+    "back": "NAZAJ",
+    "select": "IZBERI",
+    "yes": "DA",
+    "no": "NE",
+    "newEntry": "Nov zapis",
+    "delete": "Izbriši"
+  }
+}

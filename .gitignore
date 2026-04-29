@@ -1,0 +1,31 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Next.js
+.next
+out
+
+# Build output
+dist
+build
+
+# Env files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Local DBs / prisma dev artifacts
+prisma/migrations/dev.db*
+
+# OS / IDE
+.DS_Store
+.vscode
+.idea
+*.log
+
+# Test coverage
+coverage
+
+# Local Claude Code state — not part of the project
+.claude

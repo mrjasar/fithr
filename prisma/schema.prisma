@@ -1,0 +1,589 @@
+// Moony — Postgres schema
+// All UUIDs, all timestamptz, all tenant-scoped (companyId) unless noted.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Tenancy ────────────────────────────────────────────────────────────────
+
+model Company {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  address     String?
+  postalCode  String?
+  city        String?
+  nightStart  String   @default("22:00") // local time-of-day
+  nightEnd    String   @default("06:00")
+  logoUrl     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users               User[]
+  employees           Employee[]
+  locations           Location[]
+  facilities          Facility[]
+  fonds               Fond[]
+  jobRoles            JobRole[]
+  signatureRoles      SignatureRole[]
+  competences         Competence[]
+  equipment           Equipment[]
+  holidays            Holiday[]
+  shifts              Shift[]
+  timeEntries         TimeEntry[]
+  absences            Absence[]
+  vacationLedgers     VacationLedger[]
+  overtimeLedgers     OvertimeLedger[]
+  vacationPayouts     VacationPayout[]
+  overtimePayouts     OvertimePayout[]
+  stimulationPayouts  StimulationPayout[]
+  specialEvents       SpecialEvent[]
+  emailNotifications  EmailNotification[]
+  tips                Tip[]
+  archives            Archive[]
+  workReports         WorkReport[]
+  accessLogs          AccessLog[]
+  auditLogs           AuditLog[]
+}
+
+enum Role {
+  SUPERADMIN
+  COMPANY_ADMIN
+  MANAGER
+  EMPLOYEE
+}
+
+model User {
+  id            String   @id @default(uuid()) @db.Uuid
+  companyId     String   @db.Uuid
+  email         String   @unique
+  passwordHash  String?
+  firstName     String
+  lastName      String
+  phone         String?
+  role          Role     @default(EMPLOYEE)
+  accessSentAt  DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  company       Company   @relation(fields: [companyId], references: [id])
+  employee      Employee?
+  accessLogs    AccessLog[]
+  auditLogs     AuditLog[] @relation("Actor")
+  signedEntries TimeEntry[] @relation("Signer")
+
+  @@index([companyId])
+}
+
+// ─── HR ──────────────────────────────────────────────────────────────────────
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum WorkStatus {
+  AT_WORK
+  ABSENT
+  ON_BREAK
+  OFF_SHIFT
+}
+
+model Employee {
+  id                     String   @id @default(uuid()) @db.Uuid
+  companyId              String   @db.Uuid
+  userId                 String   @unique @db.Uuid
+  personnelNumber        String?
+  jobRoleId              String?  @db.Uuid
+  primaryLocationId      String?  @db.Uuid
+  secondaryLocationId    String?  @db.Uuid
+  businessUnit           String?
+  dailyHours             Int      @default(8)
+  monthlyQuotaPercent    Decimal? @db.Decimal(5, 2)
+  monthlyQuotaFixed      Decimal? @db.Decimal(7, 2)
+  gpsRequired            Boolean  @default(true)
+  dependentFamilyMembers Int      @default(0)
+  oldVacationDays        Int      @default(0)
+  currentVacationDays    Int      @default(0)
+  overtimeHoursBalance   Decimal  @default(0) @db.Decimal(8, 2)
+  disabled               Boolean  @default(false)
+  seniorWorker           Boolean  @default(false)
+  status                 EmployeeStatus @default(ACTIVE)
+  workStatus             WorkStatus     @default(OFF_SHIFT)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  company           Company    @relation(fields: [companyId], references: [id])
+  user              User       @relation(fields: [userId], references: [id])
+  jobRole           JobRole?   @relation(fields: [jobRoleId], references: [id])
+  primaryLocation   Location?  @relation("Primary", fields: [primaryLocationId], references: [id])
+  secondaryLocation Location?  @relation("Secondary", fields: [secondaryLocationId], references: [id])
+
+  competences          EmployeeCompetence[]
+  equipment            EmployeeEquipment[]
+  additionalLocations  EmployeeLocation[]
+  shifts               Shift[]
+  timeEntries          TimeEntry[]
+  absences             Absence[]
+  vacationLedgers      VacationLedger[]
+  overtimeLedgers      OvertimeLedger[]
+  vacationPayouts      VacationPayout[]
+  overtimePayouts      OvertimePayout[]
+  stimulationPayouts   StimulationPayout[]
+  specialEvents        SpecialEvent[]
+  emailRecipientLinks  EmailNotificationRecipient[]
+
+  @@index([companyId])
+  @@index([companyId, status])
+}
+
+// ─── Code lists / lookups ────────────────────────────────────────────────────
+
+model Location {
+  id              String   @id @default(uuid()) @db.Uuid
+  companyId       String   @db.Uuid
+  name            String
+  address         String?
+  businessUnit    String?
+  customerName    String?
+  latitude        Decimal? @db.Decimal(10, 7)
+  longitude       Decimal? @db.Decimal(10, 7)
+  geofenceRadiusM Int      @default(100)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  company        Company  @relation(fields: [companyId], references: [id])
+  primaryFor     Employee[] @relation("Primary")
+  secondaryFor   Employee[] @relation("Secondary")
+  additionalFor  EmployeeLocation[]
+  shifts         Shift[]
+  timeEntries    TimeEntry[]
+
+  @@index([companyId, sortOrder])
+}
+
+model Facility {
+  id        String   @id @default(uuid()) @db.Uuid
+  companyId String   @db.Uuid
+  name      String
+  company   Company  @relation(fields: [companyId], references: [id])
+
+  @@index([companyId])
+}
+
+model Fond {
+  id        String  @id @default(uuid()) @db.Uuid
+  companyId String  @db.Uuid
+  year      Int
+  month     Int
+  hours     Int
+  company   Company @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, year, month])
+}
+
+model JobRole {
+  id        String  @id @default(uuid()) @db.Uuid
+  companyId String  @db.Uuid
+  name      String
+  company   Company @relation(fields: [companyId], references: [id])
+  employees Employee[]
+
+  @@unique([companyId, name])
+}
+
+model SignatureRole {
+  id        String  @id @default(uuid()) @db.Uuid
+  companyId String  @db.Uuid
+  name      String
+  company   Company @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, name])
+}
+
+model Competence {
+  id        String  @id @default(uuid()) @db.Uuid
+  companyId String  @db.Uuid
+  name      String
+  note      String?
+  company   Company @relation(fields: [companyId], references: [id])
+  links     EmployeeCompetence[]
+
+  @@unique([companyId, name])
+}
+
+model EmployeeCompetence {
+  employeeId   String @db.Uuid
+  competenceId String @db.Uuid
+  employee     Employee   @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  competence   Competence @relation(fields: [competenceId], references: [id], onDelete: Cascade)
+
+  @@id([employeeId, competenceId])
+}
+
+model Equipment {
+  id        String  @id @default(uuid()) @db.Uuid
+  companyId String  @db.Uuid
+  name      String
+  note      String?
+  company   Company @relation(fields: [companyId], references: [id])
+  links     EmployeeEquipment[]
+
+  @@unique([companyId, name])
+}
+
+model EmployeeEquipment {
+  employeeId  String @db.Uuid
+  equipmentId String @db.Uuid
+  employee    Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@id([employeeId, equipmentId])
+}
+
+model EmployeeLocation {
+  employeeId String @db.Uuid
+  locationId String @db.Uuid
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  @@id([employeeId, locationId])
+}
+
+model Holiday {
+  id        String   @id @default(uuid()) @db.Uuid
+  companyId String?  @db.Uuid // null = global
+  date      DateTime @db.Date
+  name      String
+  company   Company? @relation(fields: [companyId], references: [id])
+
+  @@index([companyId, date])
+}
+
+// ─── Scheduling + time tracking ──────────────────────────────────────────────
+
+enum ShiftType {
+  NORMAL
+  NIGHT
+  HOLIDAY
+  OVERTIME
+  FORCE_MAJEURE
+  NZP
+  OTHER
+}
+
+model Shift {
+  id         String    @id @default(uuid()) @db.Uuid
+  companyId  String    @db.Uuid
+  locationId String    @db.Uuid
+  employeeId String    @db.Uuid
+  date       DateTime  @db.Date
+  startTime  String    // "08:00"
+  endTime    String    // "20:00"
+  shiftType  ShiftType @default(NORMAL)
+  isLocked   Boolean   @default(false)
+  note       String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  company  Company  @relation(fields: [companyId], references: [id])
+  location Location @relation(fields: [locationId], references: [id])
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  @@index([companyId, date, locationId])
+  @@index([companyId, employeeId, date])
+}
+
+enum SignatureStatus {
+  NOT_REQUIRED
+  PENDING
+  SIGNED
+}
+
+enum TimeEntryStatus {
+  PRESENT
+  ABSENT
+  LEFT_EARLY
+  COMPLETED
+}
+
+model TimeEntry {
+  id                     String   @id @default(uuid()) @db.Uuid
+  companyId              String   @db.Uuid
+  employeeId             String   @db.Uuid
+  locationId             String?  @db.Uuid
+  date                   DateTime @db.Date
+
+  arrivalAt              DateTime?
+  breakStartAt           DateTime?
+  breakEndAt             DateTime?
+  departureAt            DateTime?
+
+  arrivalLat             Decimal? @db.Decimal(10, 7)
+  arrivalLng             Decimal? @db.Decimal(10, 7)
+  arrivalAccuracyM       Int?
+  arrivalDistanceM       Int?
+  departureLat           Decimal? @db.Decimal(10, 7)
+  departureLng           Decimal? @db.Decimal(10, 7)
+
+  manualClose            Boolean  @default(false)
+  signatureStatus        SignatureStatus @default(NOT_REQUIRED)
+  signedById             String?  @db.Uuid
+  signedAt               DateTime?
+  status                 TimeEntryStatus @default(PRESENT)
+
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  company   Company   @relation(fields: [companyId], references: [id])
+  employee  Employee  @relation(fields: [employeeId], references: [id])
+  location  Location? @relation(fields: [locationId], references: [id])
+  signedBy  User?     @relation("Signer", fields: [signedById], references: [id])
+
+  @@index([companyId, date])
+  @@index([companyId, employeeId, date])
+}
+
+// ─── Absences + ledgers ──────────────────────────────────────────────────────
+
+enum AbsenceType {
+  SICK_LEAVE
+  VACATION
+  NZP
+  UNPAID
+  FORCE_MAJEURE
+  OTHER
+}
+
+model Absence {
+  id           String      @id @default(uuid()) @db.Uuid
+  companyId    String      @db.Uuid
+  employeeId   String      @db.Uuid
+  type         AbsenceType
+  startDate    DateTime    @db.Date
+  endDate      DateTime    @db.Date
+  hours        Decimal     @db.Decimal(7, 2)
+  note         String?
+  attachmentUrl String?
+  createdAt    DateTime    @default(now())
+
+  company  Company  @relation(fields: [companyId], references: [id])
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  @@index([companyId, employeeId, startDate])
+}
+
+enum LedgerKind {
+  OLD_VACATION
+  CURRENT_VACATION
+  OVERTIME
+}
+
+model VacationLedger {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  employeeId String   @db.Uuid
+  kind       LedgerKind // OLD_VACATION / CURRENT_VACATION
+  year       Int
+  month      Int
+  opening    Decimal  @db.Decimal(8, 2)
+  movement   Decimal  @db.Decimal(8, 2)
+  closing    Decimal  @db.Decimal(8, 2)
+
+  company  Company  @relation(fields: [companyId], references: [id])
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  @@unique([companyId, employeeId, kind, year, month])
+}
+
+model OvertimeLedger {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  employeeId String   @db.Uuid
+  year       Int
+  month      Int
+  opening    Decimal  @db.Decimal(8, 2)
+  movement   Decimal  @db.Decimal(8, 2)
+  closing    Decimal  @db.Decimal(8, 2)
+
+  company  Company  @relation(fields: [companyId], references: [id])
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  @@unique([companyId, employeeId, year, month])
+}
+
+model VacationPayout {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  employeeId String   @db.Uuid
+  year       Int
+  month      Int
+  days       Decimal  @db.Decimal(6, 2)
+
+  company  Company  @relation(fields: [companyId], references: [id])
+  employee Employee @relation(fields: [employeeId], references: [id])
+}
+
+model OvertimePayout {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  employeeId String   @db.Uuid
+  year       Int
+  month      Int
+  hours      Decimal  @db.Decimal(8, 2)
+
+  company  Company  @relation(fields: [companyId], references: [id])
+  employee Employee @relation(fields: [employeeId], references: [id])
+}
+
+// "Stimulacijsko izplačilo" — discretionary bonus payouts. Visible in the
+// legacy code as `addNewUserStimulationPayout` / `showUserStimulationPayouts`.
+model StimulationPayout {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  employeeId String   @db.Uuid
+  year       Int
+  month      Int
+  amount     Decimal  @db.Decimal(10, 2)
+  note       String?
+
+  company  Company  @relation(fields: [companyId], references: [id])
+  employee Employee @relation(fields: [employeeId], references: [id])
+}
+
+// "Posebni dogodki" — calendar items separate from regular shifts (training,
+// company events). Legacy: `addNewUserEvent`, `deleteEmployeeSpecialEvent`,
+// `showUsersEvents`.
+enum SpecialEventKind {
+  TRAINING
+  MEETING
+  COMPANY_EVENT
+  OTHER
+}
+
+model SpecialEvent {
+  id         String           @id @default(uuid()) @db.Uuid
+  companyId  String           @db.Uuid
+  employeeId String?          @db.Uuid // null = company-wide
+  date       DateTime         @db.Date
+  startTime  String?
+  endTime    String?
+  title      String
+  kind       SpecialEventKind @default(OTHER)
+  note       String?
+  createdAt  DateTime         @default(now())
+
+  company   Company   @relation(fields: [companyId], references: [id])
+  employee  Employee? @relation(fields: [employeeId], references: [id])
+
+  @@index([companyId, date])
+}
+
+// ─── Notifications + announcements ───────────────────────────────────────────
+
+model EmailNotification {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  subject    String
+  body       String
+  sentAt     DateTime?
+  createdAt  DateTime @default(now())
+
+  company    Company  @relation(fields: [companyId], references: [id])
+  recipients EmailNotificationRecipient[]
+}
+
+model EmailNotificationRecipient {
+  notificationId String @db.Uuid
+  employeeId     String @db.Uuid
+  notification   EmailNotification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  employee       Employee          @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@id([notificationId, employeeId])
+}
+
+enum TipKind {
+  INFO
+  WARNING
+  ANNOUNCEMENT
+}
+
+model Tip {
+  id          String   @id @default(uuid()) @db.Uuid
+  companyId   String?  @db.Uuid
+  title       String
+  body        String
+  publishedAt DateTime?
+  kind        TipKind  @default(INFO)
+  createdAt   DateTime @default(now())
+
+  company     Company? @relation(fields: [companyId], references: [id])
+}
+
+// ─── Archive + reports + auditing ────────────────────────────────────────────
+
+model Archive {
+  id            String    @id @default(uuid()) @db.Uuid
+  companyId     String    @db.Uuid
+  year          Int
+  month         Int
+  pdfUrl        String?
+  emailedAt     DateTime?
+  emailedSuccess Boolean  @default(false)
+  createdAt     DateTime  @default(now())
+
+  company       Company   @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, year, month])
+}
+
+model WorkReport {
+  id        String   @id @default(uuid()) @db.Uuid
+  companyId String   @db.Uuid
+  year      Int
+  month     Int
+  fileUrl   String?
+  createdAt DateTime @default(now())
+
+  company   Company  @relation(fields: [companyId], references: [id])
+
+  @@unique([companyId, year, month])
+}
+
+model AccessLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  companyId  String   @db.Uuid
+  userId     String?  @db.Uuid
+  email      String
+  ip         String?
+  userAgent  String?
+  occurredAt DateTime @default(now())
+
+  company    Company  @relation(fields: [companyId], references: [id])
+  user       User?    @relation(fields: [userId], references: [id])
+
+  @@index([companyId, occurredAt])
+}
+
+model AuditLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  companyId     String   @db.Uuid
+  actorUserId   String?  @db.Uuid
+  entityType    String
+  entityId      String   @db.Uuid
+  changedFields Json
+  before        Json?
+  after         Json?
+  occurredAt    DateTime @default(now())
+
+  company       Company  @relation(fields: [companyId], references: [id])
+  actor         User?    @relation("Actor", fields: [actorUserId], references: [id])
+
+  @@index([companyId, entityType, entityId, occurredAt])
+}

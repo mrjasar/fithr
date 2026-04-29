@@ -1,0 +1,1489 @@
+<html lang="en"><head manus-helper-ready="true">
+		
+        <title>Moony | admin</title>
+        <meta charset="utf-8">
+        <meta name="csrf-token" content="ywO5yRXFCrFjzwP6If92CbjLm7N81RzqCC4H1iOa">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://fonts.googleapis.com/css?family=Muli:400,600&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+		
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js" type="text/javascript"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css">
+        <link rel="stylesheet" href="https://moony.si/cdn/line-awesome/css/line-awesome-font-awesome.css">
+        <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+		
+        <!-- CSS -->
+        <link rel="stylesheet" href="https://moony.si/cdn/daterangepicker/daterangepicker.css">
+        <link media="all" type="text/css" rel="stylesheet" href="https://moony.si/library/css/dragula.min.css">
+        <link href="https://moony.si/library/css/custom_kanban.css" rel="stylesheet" type="text/css">
+        <link href="https://moony.si/cdn/dropzone/basic.css" rel="stylesheet">
+        <link href="https://moony.si/cdn/dropzone/dropzone.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://moony.si/library/css/admin.css?revision=1777459266">
+        <link rel="stylesheet" href="https://moony.si/library/css/modal.css?revision=1777459266">
+
+                
+        <link rel="stylesheet" href="https://moony.si/library/css/datatable_custom.css">
+        
+        <link href="https://moony.si/cdn/select2/dist/css/select2.min.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://moony.si/library/css/print.min.css">
+
+        <script src="https://moony.si/cdn/select2/dist/js/select2.min.js"></script>
+		
+        <link rel="stylesheet" href="https://moony.si/cdn/jodit-3.2.46/build/jodit.min.css">
+        <script src="https://moony.si/cdn/jodit-3.2.46/build/jodit.min.js"></script>
+		
+        <!-- DATATABLES -->
+        <link rel="stylesheet" href="https://moony.si/cdn/DataTables-1.10.9/media/css/jquery.dataTables.css">
+        <link rel="stylesheet" type="text/css" href="https://moony.si/cdn/DataTables-1.10.9/media/css/dataTables.bootstrap.min.css">
+        <script type="text/javascript" charset="utf8" src="https://moony.si/cdn/DataTables-1.10.9/media/js/jquery.dataTables.min.js"></script>
+        <script src="https://moony.si/cdn/DataTables-1.10.9/media/js/jquery.dataTables.js"></script>
+        <script src="https://moony.si/cdn/DataTables-1.10.9/extensions/Responsive/js/dataTables.responsive.min.js"></script>
+
+        <script src="https://moony.si/cdn/daterangepicker/moment.js"></script>
+        <script src="https://moony.si/cdn/daterangepicker/daterangepicker.js"></script>
+
+        <!-- TOASTER CSS -->
+        <link href="https://moony.si/apis/toastr/build/toastr.css" rel="stylesheet">
+        <script src="https://moony.si/apis/toastr/build/toastr.min.js"></script>
+
+        <!-- TIME PICKER -->
+        <link rel="stylesheet" type="text/css" href="https://moony.si/apis/jquery-timepicker-1.3.5/jquery.timepicker.min.css">
+        <script type="text/javascript" src="https://moony.si/apis/jquery-timepicker-1.3.5/jquery.timepicker.min.js"></script>	
+
+        <script type="text/javascript" src="https://moony.si/library/js/parsley.min.js"></script>
+
+        <link rel="apple-touch-icon" sizes="180x180" href="https://moony.si/library/images/favicons/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://moony.si/library/images/favicons/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://moony.si/library/images/favicons/favicon-16x16.png">
+        <link rel="manifest" href="https://moony.si/library/images/favicons/site.webmanifest">
+
+    </head>
+    <body class="">
+
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.css" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar-scheduler/1.9.3/scheduler.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/locale/sl.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar-scheduler/1.9.3/scheduler.min.js"></script>
+
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/qtip2/3.0.3/basic/jquery.qtip.css" rel="stylesheet">
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.21.0/moment.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/qtip2/3.0.3/basic/jquery.qtip.js"></script>
+		
+		
+		
+		
+			
+		
+		
+        <input type="hidden" value="https://moony.si/admin" id="ADMIN_URL" style="">
+        
+
+        
+                <script>
+            document.getElementById('btn-notifications').addEventListener('click', function () {
+                document.getElementById('notifications-panel').classList.add('open');
+            });
+
+            document.getElementById('close-panel').addEventListener('click', function () {
+                document.getElementById('notifications-panel').classList.remove('open');
+            });
+        </script>
+        <script>
+            document.addEventListener('click', function (e) {
+                const panel = document.getElementById('notifications-panel');
+                const button = document.getElementById('btn-notifications');
+
+                if (!panel.contains(e.target) && !button.contains(e.target)) {
+                    panel.classList.remove('open');
+                }
+            });
+        </script>
+        <script>
+            // TAB SWITCH
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function () {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content1').forEach(c => c.classList.remove('active'));
+
+                    this.classList.add('active');
+                    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+                });
+            });
+
+            // CLOSE PANEL
+            document.getElementById('close-panel').addEventListener('click', function () {
+                document.getElementById('notifications-panel').classList.remove('open');
+            });
+
+            // MARK ALL AS READ
+            document.getElementById('mark-all-read').addEventListener('click', function () {
+                document.querySelectorAll('.notification-item.unread').forEach(el => {
+                    el.classList.remove('unread');
+                });
+
+                // OPTIONAL: move to archive visually
+                // OR send AJAX to backend here
+
+                // notificationsMarkAsRead.php
+                $.post("https://moony.si/application/ajax/admin/notificationsMarkAsRead.php", {
+
+                }, function(response) {
+
+                    // visually move to archive
+                    const archiveList = document.getElementById('archive-list');
+                    document.querySelectorAll('.notification-item:not(.unread)').forEach(el => {
+                        archiveList.appendChild(el);
+
+                        // remove "Ni arhiviranih obvestil" message if it exists
+                        const emptyMessage = archiveList.querySelector('.empty');
+                        if (emptyMessage) {
+                            emptyMessage.remove();
+                        }
+
+                        // OPTIONAL: add "unread" class back for visual effect
+                        el.classList.add('unread');
+
+                    });
+
+
+                });
+
+
+            });
+        </script>
+
+
+
+        <div class="admin-top-home">
+            <a href="https://moony.si/" title="" target="_blank" data-manus_clickable="true" data-manus_click_id="1">
+                <div> 
+                    <i class="la la-home navigationIcon"></i>
+                </div>
+            </a>
+        </div>
+        <div class="admin-top-logout">
+            <a href="https://moony.si/admin/index/logout" title="Odjava" data-manus_clickable="true" data-manus_click_id="2">
+                <div> 
+                  <i class="la la-power-off navigationIcon"></i>
+                </div>
+            </a>
+        </div>
+        <div id="wrapper">
+            <aside id="sidebar-wrapper">
+                <div class="sidebar-brand">
+                    <a href="https://moony.si/admin/index/index" data-manus_clickable="true" data-manus_click_id="3">
+                                                                                                    <img src="https://moony.si/library/images/icons/moony.svg" alt="Moony">
+                                            </a>
+                    <input type="text" placeholder="Iskanje" style="display: none;">
+                </div>
+                <ul class="sidebar-nav">
+                                       <li class="listMarker ">
+                       <a href="https://moony.si/admin/index/index" data-manus_clickable="true" data-manus_click_id="4">
+                           <div>
+                               <i class="la la-dashboard navigationIcon"></i>
+                               <span>Nadzorna plošča</span>
+                           </div>
+                       </a>
+                    </li>
+                    		
+                    
+                    
+                                        <li class="listMarker ">
+                        <a href="https://moony.si/admin/timetracker/index" data-manus_clickable="true" data-manus_click_id="5">
+                            <div>
+                                <i class="la la-user-clock navigationIcon"></i>
+                                <span>Časovni sledilnik</span>
+                            </div>
+                        </a>
+                    </li>
+                    
+                                            <li class="listMarker ">
+                            <a href="https://moony.si/admin/schedule/planer" data-manus_clickable="true" data-manus_click_id="6">
+                                <div>
+                                    <i class="la la-calendar navigationIcon"></i>
+                                    <span>Planer</span>
+                                </div>
+                            </a>
+                        </li>
+					
+                    
+                                            <li class="listMarker ">
+                            <a href="https://moony.si/admin/archive/index" data-manus_clickable="true" data-manus_click_id="7">
+                                <div>
+                                    <i class="la la-archive navigationIcon"></i>
+                                    <span>Arhiv</span>
+                                </div>
+                            </a>
+                        </li>
+                    
+                                            <li class="listMarker ">
+                            <a href="https://moony.si/admin/workreports/index" data-manus_clickable="true" data-manus_click_id="8">
+                                <div>
+                                    <i class="la la-file navigationIcon"></i>
+                                    <span>Poročila o delu</span>
+                                </div>
+                            </a>
+                        </li>
+                    
+                                        <li class="listMarker active">
+                        <a href="https://moony.si/admin/hours/index" data-manus_clickable="true" data-manus_click_id="9">
+                            <div>
+                                <i class="la la-chart-bar navigationIcon"></i>
+                                <span>Evidenca</span>
+                            </div>
+                        </a>
+                    </li>
+                    
+                                            <li class="listMarker ">
+                            <a href="https://moony.si/admin/users/employees" data-manus_clickable="true" data-manus_click_id="10">
+                                <div>
+                                    <i class="la la-user-astronaut navigationIcon"></i>
+                                    <span>Zaposleni</span>
+                                </div>
+                            </a>
+                        </li>
+                    
+                                        <li class="listMarker ">
+                        <a href="https://moony.si/admin/notifications/index" data-manus_clickable="true" data-manus_click_id="11">
+                            <div>
+                                <i class="la la-envelope navigationIcon"></i>
+                                <span>Email obvestila</span>
+                            </div>
+                        </a>
+                    </li>
+                    
+                    
+                                            <li class="listMarker ">
+                            <a href="https://moony.si/tips" data-manus_clickable="true" data-manus_click_id="12">
+                                <div>
+                                    <i class="la la-bell navigationIcon"></i>
+                                    <span>Obvestila</span>
+                                </div>
+                            </a>
+                        </li>
+                    
+                                            <li class="listMarker ">
+                            <a href="https://moony.si/admin/quota/index" data-manus_clickable="true" data-manus_click_id="13">
+                                <div>
+                                    <i class="la la-hourglass-start navigationIcon"></i>
+                                    <span>Kvota ur</span>
+                                </div>
+                            </a>
+                        </li>
+                    
+                    					<li class="open-dropdown">
+						<a href="#" onclick="openDropdown();">
+							</a><div><a href="#" onclick="openDropdown();" data-manus_clickable="true" data-manus_click_id="14">
+								<i class="la la-navicon navigationIcon"></i>
+								<span>Šifranti <span class="caret"></span></span>
+
+								</a><ul class="dropdown-custom-menu"><a href="#" onclick="openDropdown();">
+                                    </a><li class="listMarker "><a href="#" onclick="openDropdown();">
+                                        </a><a href="https://moony.si/admin/codelists/locations">
+                                            <div>
+                                                <i class="la la-map-marked navigationIcon"></i>
+                                                <span>Lokacije</span>
+                                            </div>
+                                        </a>
+                                    </li>
+
+                                                                            <li class="listMarker ">
+                                            <a href="https://moony.si/admin/codelists/facility">
+                                                <div>
+                                                    <i class="la la-home navigationIcon"></i>
+                                                    <span>Objekti</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="listMarker ">
+                                            <a href="https://moony.si/admin/codelists/fonds">
+                                                <div>
+                                                    <i class="la la-folder-open navigationIcon"></i>
+                                                    <span>Fond ur</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="listMarker ">
+                                            <a href="https://moony.si/admin/codelists/employee-roles">
+                                                <div>
+                                                    <i class="la la-hard-hat navigationIcon"></i>
+                                                    <span>Delovna mesta</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="listMarker ">
+                                            <a href="https://moony.si/admin/codelists/signature-roles">
+                                                <div>
+                                                    <i class="la la-pen navigationIcon"></i>
+                                                    <span>Podpisniki</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="listMarker ">
+                                            <a href="https://moony.si/admin/codelists/knowledges">
+                                                <div>
+                                                    <i class="las la-certificate navigationIcon"></i>
+                                                    <span>Kompetence</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="listMarker ">
+                                            <a href="https://moony.si/admin/codelists/equipments">
+                                                <div>
+                                                    <i class="las la-toolbox navigationIcon"></i>
+                                                    <span>Oprema</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="listMarker ">
+                                            <a href="https://moony.si/admin/codelists/holidays">
+                                                <div>
+                                                    <i class="las la-tree navigationIcon"></i>
+                                                    <span>Prazniki</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="listMarker ">
+                                            <a href="https://moony.si/admin/codelists/archives">
+                                                <div>
+                                                    <i class="las la-history navigationIcon"></i>
+                                                    <span>Arhiv uporabnikov</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    
+								</ul>
+							</div>
+						
+					</li>
+                    
+                                        <li class="listMarker ">
+                        <a href="https://moony.si/admin/index/access-log" data-manus_clickable="true" data-manus_click_id="15">
+                            <div>
+                                <i class="las la-archive navigationIcon"></i>
+                                <span>Zgodovina prijav</span>
+                            </div>
+                        </a>
+                    </li>
+                    
+					                                                                                                    <li class="listMarker ">
+                                <a href="https://moony.si/admin/companies/view/46bd4e7e-b579-4eaa-87f8-5b30e209bde4" data-manus_clickable="true" data-manus_click_id="16">
+                                    <div>
+                                        <i class="la la-cog navigationIcon"></i>
+                                        <span>Nastavitve</span>
+                                    </div>
+                                </a>
+                            </li>
+                        					                </ul>
+            </aside>
+            <section id="content-wrapper">
+                <!--<img src="--><!--/images/icons/bg-1.svg" class="pageBackground"/>-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="pageBreadCrumb">
+            <span>
+                <a href="https://moony.si/admin/index/index" title="Nadzorna plošča" data-manus_clickable="true" data-manus_click_id="17">
+                    DOMOV &gt;
+                </a>
+            </span>
+            <span>
+                EVIDENCA UR
+            </span>
+        </div>
+    </div>
+</div>
+<div class="pageTitle">
+</div>
+<div class="pageBody">
+    <div class="tab-content">
+        <div id="home" class="tab-pane fade in active">
+            <div class="tableHeader">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="tableHeaderTitle">
+                            Evidenca ur - 2026/04                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="selectBox">
+                            <select class="select2 select2-hidden-accessible" id="Year" name="Year" style="width: 100px;" tabindex="-1" aria-hidden="true" data-manus_clickable="true" data-manus_click_id="18">
+                                
+                                                                                                    <option value="2023" selected="">2023</option>
+                                                                    <option value="2024" selected="">2024</option>
+                                                                    <option value="2025" selected="">2025</option>
+                                                                    <option value="2026" selected="">2026</option>
+                                                            </select><span class="select2 select2-container select2-container--default" dir="ltr" style="width: 100px;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-Year-container" data-manus_clickable="true" data-manus_click_id="19"><span class="select2-selection__rendered" id="select2-Year-container" title="2026">2026</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+
+                                                                                    <select class="select2 select2-hidden-accessible" id="Month" name="Month" style="width: 200px;" tabindex="-1" aria-hidden="true" data-manus_clickable="true" data-manus_click_id="20">
+                                <option value="01">Januar</option>
+                                <option value="02">Februar</option>
+                                <option value="03">Marec</option>
+                                <option value="04" selected="">April</option>
+                                <option value="05">Maj</option>
+                                <option value="06">Junij</option>
+                                <option value="07">Julij</option>
+                                <option value="08">Avgust</option>
+                                <option value="09">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select><span class="select2 select2-container select2-container--default" dir="ltr" style="width: 200px;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-labelledby="select2-Month-container" data-manus_clickable="true" data-manus_click_id="21"><span class="select2-selection__rendered" id="select2-Month-container" title="April">April</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                            <button type="button" class="btn btn-outline-primary btn-back ml-10" onclick="changeHourSession('hours');" data-manus_clickable="true" data-manus_click_id="22">IZBERI</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tableBody">
+                <div id="table_wrapper" class="dataTables_wrapper no-footer"><div class="dataTables_length" id="table_length"><label>Show <select name="table_length" aria-controls="table" class="" data-manus_clickable="true" data-manus_click_id="23"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select> entries</label></div><div id="table_filter" class="dataTables_filter"><form autocomplete="off"><label data-manus_clickable="true" data-manus_click_id="24">Search:<input type="search" class="" placeholder="" aria-controls="table" style="" data-manus_clickable="true" data-manus_click_id="25"></label></form></div><table id="table" class="table table-striped table-bordered table-condensed table-full table-full-small dataTable no-footer dtr-inline hover" style="background-color: #fff;" role="grid">
+                    <thead class="thead-default">
+                        <tr role="row"><th style="display: none;" class="tableID sorting_desc" tabindex="0" aria-controls="table" rowspan="1" colspan="1" aria-sort="descending" aria-label="ID: activate to sort column ascending">ID</th><th class="sorting" tabindex="0" aria-controls="table" rowspan="1" colspan="1" aria-label="Ime in priimek: activate to sort column ascending" style="width: 280.938px;" data-manus_clickable="true" data-manus_click_id="26">Ime in priimek</th><th class="sorting" tabindex="0" aria-controls="table" rowspan="1" colspan="1" aria-label="Kadrovska številka: activate to sort column ascending" style="width: 184.016px;" data-manus_clickable="true" data-manus_click_id="27">Kadrovska številka</th><th class="sorting" tabindex="0" aria-controls="table" rowspan="1" colspan="1" aria-label="Delovno mesto: activate to sort column ascending" style="width: 152.016px;" data-manus_clickable="true" data-manus_click_id="28">Delovno mesto</th><th style="text-align: right; padding-right: 25px; width: 158.031px;" class="sorting" tabindex="0" aria-controls="table" rowspan="1" colspan="1" aria-label="Št.ur v mesecu: activate to sort column ascending" data-manus_clickable="true" data-manus_click_id="29">Št.ur v mesecu</th></tr>
+                    </thead>
+                    <tbody>
+																					
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+															
+							                                            <tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/dcfba4b3-8795-429e-ba57-5f4e68a8d8d3');">
+										952									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/dcfba4b3-8795-429e-ba57-5f4e68a8d8d3');" data-manus_clickable="true" data-manus_click_id="30">
+										Eman Tatarević									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/dcfba4b3-8795-429e-ba57-5f4e68a8d8d3');" data-manus_clickable="true" data-manus_click_id="31">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/dcfba4b3-8795-429e-ba57-5f4e68a8d8d3');" data-manus_clickable="true" data-manus_click_id="32"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/6c5bbe5f-578d-4f24-87d3-d924d3435e6b');">
+										948									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/6c5bbe5f-578d-4f24-87d3-d924d3435e6b');" data-manus_clickable="true" data-manus_click_id="33">
+										Matic Anton Jerman									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/6c5bbe5f-578d-4f24-87d3-d924d3435e6b');" data-manus_clickable="true" data-manus_click_id="34">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/6c5bbe5f-578d-4f24-87d3-d924d3435e6b');" data-manus_clickable="true" data-manus_click_id="35"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/a0ad3250-f28f-41da-a2e8-7d083720d57d');">
+										938									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/a0ad3250-f28f-41da-a2e8-7d083720d57d');" data-manus_clickable="true" data-manus_click_id="36">
+										 									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/a0ad3250-f28f-41da-a2e8-7d083720d57d');" data-manus_clickable="true" data-manus_click_id="37">
+																			</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/a0ad3250-f28f-41da-a2e8-7d083720d57d');" data-manus_clickable="true" data-manus_click_id="38"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/326a5b10-cb34-4126-a577-808bb88434af');">
+										937									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/326a5b10-cb34-4126-a577-808bb88434af');" data-manus_clickable="true" data-manus_click_id="39">
+										Filip Trojanović									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/326a5b10-cb34-4126-a577-808bb88434af');" data-manus_clickable="true" data-manus_click_id="40">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/326a5b10-cb34-4126-a577-808bb88434af');" data-manus_clickable="true" data-manus_click_id="41"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/0ff2b97c-4e1a-4eed-915a-0d5833cc0341');">
+										931									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/0ff2b97c-4e1a-4eed-915a-0d5833cc0341');" data-manus_clickable="true" data-manus_click_id="42">
+										Bonka Ćosić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/0ff2b97c-4e1a-4eed-915a-0d5833cc0341');" data-manus_clickable="true" data-manus_click_id="43">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/0ff2b97c-4e1a-4eed-915a-0d5833cc0341');" data-manus_clickable="true" data-manus_click_id="44"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/02559ccf-5466-4a1e-b35d-47d2b91fc74c');">
+										930									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/02559ccf-5466-4a1e-b35d-47d2b91fc74c');" data-manus_clickable="true" data-manus_click_id="45">
+										Marko Osana									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/02559ccf-5466-4a1e-b35d-47d2b91fc74c');" data-manus_clickable="true" data-manus_click_id="46">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/02559ccf-5466-4a1e-b35d-47d2b91fc74c');" data-manus_clickable="true" data-manus_click_id="47"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/74a90289-d381-4640-86fc-623114342450');">
+										925									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/74a90289-d381-4640-86fc-623114342450');" data-manus_clickable="true" data-manus_click_id="48">
+										Dolores Matič									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/74a90289-d381-4640-86fc-623114342450');" data-manus_clickable="true" data-manus_click_id="49">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/74a90289-d381-4640-86fc-623114342450');" data-manus_clickable="true" data-manus_click_id="50"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/d52573db-df71-409e-b7e8-9d05e1b1e87b');">
+										924									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/d52573db-df71-409e-b7e8-9d05e1b1e87b');" data-manus_clickable="true" data-manus_click_id="51">
+										Amel Letić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/d52573db-df71-409e-b7e8-9d05e1b1e87b');" data-manus_clickable="true" data-manus_click_id="52">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/d52573db-df71-409e-b7e8-9d05e1b1e87b');" data-manus_clickable="true" data-manus_click_id="53"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/cf95da09-f53b-48a8-9900-c0fa489069f3');">
+										923									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/cf95da09-f53b-48a8-9900-c0fa489069f3');" data-manus_clickable="true" data-manus_click_id="54">
+										Janez Avsec									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/cf95da09-f53b-48a8-9900-c0fa489069f3');" data-manus_clickable="true" data-manus_click_id="55">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/cf95da09-f53b-48a8-9900-c0fa489069f3');" data-manus_clickable="true" data-manus_click_id="56"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/6ac2d0d9-6e58-49d0-9d57-da8771a6b437');">
+										915									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/6ac2d0d9-6e58-49d0-9d57-da8771a6b437');" data-manus_clickable="true" data-manus_click_id="57">
+										Radmila Viher									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/6ac2d0d9-6e58-49d0-9d57-da8771a6b437');" data-manus_clickable="true" data-manus_click_id="58">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/6ac2d0d9-6e58-49d0-9d57-da8771a6b437');" data-manus_clickable="true" data-manus_click_id="59"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/a06563f6-64bb-4623-a020-ac5908e596e6');">
+										914									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/a06563f6-64bb-4623-a020-ac5908e596e6');" data-manus_clickable="true" data-manus_click_id="60">
+										Darko Blažić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/a06563f6-64bb-4623-a020-ac5908e596e6');" data-manus_clickable="true" data-manus_click_id="61">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/a06563f6-64bb-4623-a020-ac5908e596e6');" data-manus_clickable="true" data-manus_click_id="62"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/2bd43107-705c-4f8e-b5ac-743182212171');">
+										898									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/2bd43107-705c-4f8e-b5ac-743182212171');" data-manus_clickable="true" data-manus_click_id="63">
+										Tomaž Jurčić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/2bd43107-705c-4f8e-b5ac-743182212171');" data-manus_clickable="true" data-manus_click_id="64">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/2bd43107-705c-4f8e-b5ac-743182212171');" data-manus_clickable="true" data-manus_click_id="65"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/55580781-094d-4a4e-ab20-cac7fa18a815');">
+										897									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/55580781-094d-4a4e-ab20-cac7fa18a815');" data-manus_clickable="true" data-manus_click_id="66">
+										Darja Bricelj									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/55580781-094d-4a4e-ab20-cac7fa18a815');" data-manus_clickable="true" data-manus_click_id="67">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/55580781-094d-4a4e-ab20-cac7fa18a815');" data-manus_clickable="true" data-manus_click_id="68"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/3d1fc9bd-d272-4f8f-b9ea-dc47efd9ad30');">
+										891									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/3d1fc9bd-d272-4f8f-b9ea-dc47efd9ad30');" data-manus_clickable="true" data-manus_click_id="69">
+										Marko Matošić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/3d1fc9bd-d272-4f8f-b9ea-dc47efd9ad30');" data-manus_clickable="true" data-manus_click_id="70">
+																			</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/3d1fc9bd-d272-4f8f-b9ea-dc47efd9ad30');" data-manus_clickable="true" data-manus_click_id="71"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/4dc20da3-a444-4c9d-a37d-7f4baccbf34f');">
+										885									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/4dc20da3-a444-4c9d-a37d-7f4baccbf34f');" data-manus_clickable="true" data-manus_click_id="72">
+										Domen Žerak									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/4dc20da3-a444-4c9d-a37d-7f4baccbf34f');" data-manus_clickable="true" data-manus_click_id="73">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/4dc20da3-a444-4c9d-a37d-7f4baccbf34f');" data-manus_clickable="true" data-manus_click_id="74"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/e24cfe5f-3475-446f-be36-5c924bdbd792');">
+										883									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/e24cfe5f-3475-446f-be36-5c924bdbd792');" data-manus_clickable="true" data-manus_click_id="75">
+										Pero Janušev									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/e24cfe5f-3475-446f-be36-5c924bdbd792');" data-manus_clickable="true" data-manus_click_id="76">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/e24cfe5f-3475-446f-be36-5c924bdbd792');" data-manus_clickable="true" data-manus_click_id="77"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/b6a2e6ea-1072-4369-95d1-43d047166f16');">
+										879									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/b6a2e6ea-1072-4369-95d1-43d047166f16');" data-manus_clickable="true" data-manus_click_id="78">
+										Ellena Jade Light									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/b6a2e6ea-1072-4369-95d1-43d047166f16');" data-manus_clickable="true" data-manus_click_id="79">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/b6a2e6ea-1072-4369-95d1-43d047166f16');" data-manus_clickable="true" data-manus_click_id="80"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/86033b35-ae67-425c-9f0c-8f875e740992');">
+										878									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/86033b35-ae67-425c-9f0c-8f875e740992');" data-manus_clickable="true" data-manus_click_id="81">
+										Ivan Stefanović									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/86033b35-ae67-425c-9f0c-8f875e740992');" data-manus_clickable="true" data-manus_click_id="82">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/86033b35-ae67-425c-9f0c-8f875e740992');" data-manus_clickable="true" data-manus_click_id="83"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/50a41e5c-206b-4732-bc7b-378a35f37f7b');">
+										873									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/50a41e5c-206b-4732-bc7b-378a35f37f7b');" data-manus_clickable="true" data-manus_click_id="84">
+										Nik  Marinko									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/50a41e5c-206b-4732-bc7b-378a35f37f7b');" data-manus_clickable="true" data-manus_click_id="85">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/50a41e5c-206b-4732-bc7b-378a35f37f7b');" data-manus_clickable="true" data-manus_click_id="86"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/7a0e8737-2869-43a9-9ddd-027956bded0a');">
+										857									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/7a0e8737-2869-43a9-9ddd-027956bded0a');" data-manus_clickable="true">
+										Branislav Bajić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/7a0e8737-2869-43a9-9ddd-027956bded0a');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/7a0e8737-2869-43a9-9ddd-027956bded0a');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/7b0c790b-e3a4-44a3-8281-048150d25a35');">
+										856									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/7b0c790b-e3a4-44a3-8281-048150d25a35');" data-manus_clickable="true">
+										Jakob Weingerl									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/7b0c790b-e3a4-44a3-8281-048150d25a35');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/7b0c790b-e3a4-44a3-8281-048150d25a35');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/78b868b9-2891-4baf-9ef9-625eda2c0f8e');">
+										855									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/78b868b9-2891-4baf-9ef9-625eda2c0f8e');" data-manus_clickable="true">
+										Alen  Palavrić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/78b868b9-2891-4baf-9ef9-625eda2c0f8e');" data-manus_clickable="true">
+																			</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/78b868b9-2891-4baf-9ef9-625eda2c0f8e');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/70344940-464d-48a4-bd9d-f8623a3c29ef');">
+										847									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/70344940-464d-48a4-bd9d-f8623a3c29ef');" data-manus_clickable="true">
+										Timotej Cafuta									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/70344940-464d-48a4-bd9d-f8623a3c29ef');" data-manus_clickable="true">
+																			</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/70344940-464d-48a4-bd9d-f8623a3c29ef');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/bdec609c-3c79-4ede-90c8-ee74fdd2e28b');">
+										846									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/bdec609c-3c79-4ede-90c8-ee74fdd2e28b');" data-manus_clickable="true">
+										Demirel Tatarević									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/bdec609c-3c79-4ede-90c8-ee74fdd2e28b');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/bdec609c-3c79-4ede-90c8-ee74fdd2e28b');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/662ba23b-ce38-4811-a375-9948189ae21e');">
+										844									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/662ba23b-ce38-4811-a375-9948189ae21e');" data-manus_clickable="true">
+										Špela Mihelič									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/662ba23b-ce38-4811-a375-9948189ae21e');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/662ba23b-ce38-4811-a375-9948189ae21e');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/69800f84-09e0-43da-a19b-485ad2698639');">
+										824									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/69800f84-09e0-43da-a19b-485ad2698639');" data-manus_clickable="true">
+										Teja Lah Bobek									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/69800f84-09e0-43da-a19b-485ad2698639');" data-manus_clickable="true">
+																			</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/69800f84-09e0-43da-a19b-485ad2698639');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/90971811-1eab-46df-bb61-2fc762ad64d8');">
+										823									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/90971811-1eab-46df-bb61-2fc762ad64d8');" data-manus_clickable="true">
+										Anže Pogačar									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/90971811-1eab-46df-bb61-2fc762ad64d8');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/90971811-1eab-46df-bb61-2fc762ad64d8');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/a0f1e7b0-7c38-4393-af2c-306c567aaabd');">
+										821									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/a0f1e7b0-7c38-4393-af2c-306c567aaabd');" data-manus_clickable="true">
+										Sanja Babić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/a0f1e7b0-7c38-4393-af2c-306c567aaabd');" data-manus_clickable="true">
+																			</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/a0f1e7b0-7c38-4393-af2c-306c567aaabd');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/bbdefae3-6fbf-432c-9b1c-f9143d2db20e');">
+										818									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/bbdefae3-6fbf-432c-9b1c-f9143d2db20e');" data-manus_clickable="true">
+										Antonio Glišić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/bbdefae3-6fbf-432c-9b1c-f9143d2db20e');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/bbdefae3-6fbf-432c-9b1c-f9143d2db20e');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/57c00e35-77c8-4e9e-9edc-39cc8b52224f');">
+										812									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/57c00e35-77c8-4e9e-9edc-39cc8b52224f');" data-manus_clickable="true">
+										Staš Vendramin									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/57c00e35-77c8-4e9e-9edc-39cc8b52224f');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/57c00e35-77c8-4e9e-9edc-39cc8b52224f');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/5e5db41f-9f3a-41dd-99fe-488b7fd7de81');">
+										811									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/5e5db41f-9f3a-41dd-99fe-488b7fd7de81');" data-manus_clickable="true">
+										Sebastian Gregorčič									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/5e5db41f-9f3a-41dd-99fe-488b7fd7de81');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/5e5db41f-9f3a-41dd-99fe-488b7fd7de81');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/bc0a0160-ab0f-4bd3-903d-98a4664ff24a');">
+										807									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/bc0a0160-ab0f-4bd3-903d-98a4664ff24a');" data-manus_clickable="true">
+										Gorazd  Križnar									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/bc0a0160-ab0f-4bd3-903d-98a4664ff24a');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/bc0a0160-ab0f-4bd3-903d-98a4664ff24a');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/700ca8da-c917-4b93-8b28-fd6880a875ef');">
+										806									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/700ca8da-c917-4b93-8b28-fd6880a875ef');" data-manus_clickable="true">
+										Irena Perme									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/700ca8da-c917-4b93-8b28-fd6880a875ef');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="404640" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/700ca8da-c917-4b93-8b28-fd6880a875ef');" data-manus_clickable="true"><b>112:24</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/51a78beb-9742-4ac3-9a46-41f69d8f628e');">
+										805									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/51a78beb-9742-4ac3-9a46-41f69d8f628e');" data-manus_clickable="true">
+										Jan Mrak									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/51a78beb-9742-4ac3-9a46-41f69d8f628e');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/51a78beb-9742-4ac3-9a46-41f69d8f628e');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/f8a9e23f-c088-49c6-a1cc-ca7fe78e8351');">
+										707									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f8a9e23f-c088-49c6-a1cc-ca7fe78e8351');" data-manus_clickable="true">
+										Tome Angeloski									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f8a9e23f-c088-49c6-a1cc-ca7fe78e8351');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/f8a9e23f-c088-49c6-a1cc-ca7fe78e8351');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/d1d81226-699a-404c-aa3e-517b6f6bdb0a');">
+										703									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/d1d81226-699a-404c-aa3e-517b6f6bdb0a');" data-manus_clickable="true">
+										Nebojša Čuković									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/d1d81226-699a-404c-aa3e-517b6f6bdb0a');" data-manus_clickable="true">
+																			</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/d1d81226-699a-404c-aa3e-517b6f6bdb0a');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/f7f88360-02f0-4012-ab5c-b80b56c129a1');">
+										701									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f7f88360-02f0-4012-ab5c-b80b56c129a1');" data-manus_clickable="true">
+										Tomaž Brodej									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f7f88360-02f0-4012-ab5c-b80b56c129a1');" data-manus_clickable="true">
+																			</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/f7f88360-02f0-4012-ab5c-b80b56c129a1');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/d66b38a3-9037-4186-8fbe-97feaca021b1');">
+										696									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/d66b38a3-9037-4186-8fbe-97feaca021b1');" data-manus_clickable="true">
+										Adrijano  Lučić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/d66b38a3-9037-4186-8fbe-97feaca021b1');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/d66b38a3-9037-4186-8fbe-97feaca021b1');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/cb01ddeb-63ec-409f-bc05-8e95dfa41dc4');">
+										695									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/cb01ddeb-63ec-409f-bc05-8e95dfa41dc4');" data-manus_clickable="true">
+										Viktor Bauer									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/cb01ddeb-63ec-409f-bc05-8e95dfa41dc4');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/cb01ddeb-63ec-409f-bc05-8e95dfa41dc4');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/e1b457d5-9959-43ac-a119-c023f77c5704');">
+										692									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/e1b457d5-9959-43ac-a119-c023f77c5704');" data-manus_clickable="true">
+										Zoran Nikolić									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/e1b457d5-9959-43ac-a119-c023f77c5704');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/e1b457d5-9959-43ac-a119-c023f77c5704');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/f35c9df3-9b66-4b8b-b4e9-047f21b0b20e');">
+										691									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f35c9df3-9b66-4b8b-b4e9-047f21b0b20e');" data-manus_clickable="true">
+										Simona Flisar Foster									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f35c9df3-9b66-4b8b-b4e9-047f21b0b20e');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/f35c9df3-9b66-4b8b-b4e9-047f21b0b20e');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/40b9b5a5-4d88-4694-8d14-02eb5cfc37ee');">
+										690									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/40b9b5a5-4d88-4694-8d14-02eb5cfc37ee');" data-manus_clickable="true">
+										Suzana Maras									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/40b9b5a5-4d88-4694-8d14-02eb5cfc37ee');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/40b9b5a5-4d88-4694-8d14-02eb5cfc37ee');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/7d9d5fd9-e915-4254-a303-9b802540777c');">
+										681									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/7d9d5fd9-e915-4254-a303-9b802540777c');" data-manus_clickable="true">
+										Nataša Petrovčič									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/7d9d5fd9-e915-4254-a303-9b802540777c');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/7d9d5fd9-e915-4254-a303-9b802540777c');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/30f584ee-b5be-489c-9056-e3a5399b88f0');">
+										675									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/30f584ee-b5be-489c-9056-e3a5399b88f0');" data-manus_clickable="true">
+										Rok Stojanović									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/30f584ee-b5be-489c-9056-e3a5399b88f0');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/30f584ee-b5be-489c-9056-e3a5399b88f0');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/633f2542-4f6f-46bd-b2d8-61f2c3d547f4');">
+										673									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/633f2542-4f6f-46bd-b2d8-61f2c3d547f4');" data-manus_clickable="true">
+										Galina Soboleva									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/633f2542-4f6f-46bd-b2d8-61f2c3d547f4');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/633f2542-4f6f-46bd-b2d8-61f2c3d547f4');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/f67a243b-3422-43c7-a23f-794eddcdde05');">
+										665									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f67a243b-3422-43c7-a23f-794eddcdde05');" data-manus_clickable="true">
+										Manuela Parise									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f67a243b-3422-43c7-a23f-794eddcdde05');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/f67a243b-3422-43c7-a23f-794eddcdde05');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/f08ce9a8-a869-4905-b1d2-67e30eed6cb3');">
+										664									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f08ce9a8-a869-4905-b1d2-67e30eed6cb3');" data-manus_clickable="true">
+										Barbara Bobek									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/f08ce9a8-a869-4905-b1d2-67e30eed6cb3');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/f08ce9a8-a869-4905-b1d2-67e30eed6cb3');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/7a8b84d6-10bd-4c86-9bb1-80afcf4359d6');">
+										663									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/7a8b84d6-10bd-4c86-9bb1-80afcf4359d6');" data-manus_clickable="true">
+										Anton  Perne									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/7a8b84d6-10bd-4c86-9bb1-80afcf4359d6');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/7a8b84d6-10bd-4c86-9bb1-80afcf4359d6');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="odd">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/4971efd1-df6a-4d05-86ae-21efc9b47009');">
+										662									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/4971efd1-df6a-4d05-86ae-21efc9b47009');" data-manus_clickable="true">
+										Viktor Bizjak									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/4971efd1-df6a-4d05-86ae-21efc9b47009');" data-manus_clickable="true">
+										VARNOSTNIK									</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/4971efd1-df6a-4d05-86ae-21efc9b47009');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr><tr role="row" class="even">
+									<td style="display: none;" class="text-center sorting_1" onclick="window.location.replace('https://moony.si/admin/hours/view/0566922e-fe31-489b-9500-a6cdaaaa4894');">
+										661									</td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/0566922e-fe31-489b-9500-a6cdaaaa4894');" data-manus_clickable="true">
+										Jože Kirbiš									</td>
+                                    <td>
+                                                                            </td>
+									<td onclick="window.location.replace('https://moony.si/admin/hours/view/0566922e-fe31-489b-9500-a6cdaaaa4894');" data-manus_clickable="true">
+																			</td>
+
+                                    <td data-order="0" style="text-align: right; padding-right: 25px!important;" onclick="window.location.replace('https://moony.si/admin/hours/view/0566922e-fe31-489b-9500-a6cdaaaa4894');" data-manus_clickable="true"><b>00:00</b></td>
+								</tr></tbody>
+                </table><div class="dataTables_paginate paging_simple_numbers" id="table_paginate"><a class="paginate_button previous disabled" aria-controls="table" data-dt-idx="0" tabindex="0" id="table_previous" data-manus_clickable="true">←</a><span><a class="paginate_button current" aria-controls="table" data-dt-idx="1" tabindex="0" data-manus_clickable="true">1</a><a class="paginate_button " aria-controls="table" data-dt-idx="2" tabindex="0" data-manus_clickable="true">2</a><a class="paginate_button " aria-controls="table" data-dt-idx="3" tabindex="0" data-manus_clickable="true">3</a><a class="paginate_button " aria-controls="table" data-dt-idx="4" tabindex="0" data-manus_clickable="true">4</a></span><a class="paginate_button next" aria-controls="table" data-dt-idx="5" tabindex="0" id="table_next" data-manus_clickable="true">→</a></div></div>
+                <div class="tableFooter">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form action="https://moony.si/admin/users/downloadEmployeesExcel" method="POST">
+	<div class="modal" id="NewEmployeeHoursModal">
+		<div class="modal-overlay modal-toggle" onclick="$('#NewEmployeeHoursModal').toggleClass('is-visible');"></div>
+		<div class="modal-wrapper modal-transition">
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="modal-title">
+						<img src="https://moony.si/library/images/icons/check-square_dark.svg">Izpis ur zaposlenih
+						<a href="#modal-one" class="btn-close" aria-hidden="true" onclick="$('#NewEmployeeHoursModal').toggleClass('is-visible');">
+							<div>
+								×
+							</div>
+						</a>
+					</div>
+				</div>
+			</div>
+			<section>
+				<div class="row">
+					<div class="form-group col-md-6">
+						<label class="default-label">Od</label>
+						<input type="text" class="timestamp" name="Start" value="" style="">
+
+					</div>
+					<div class="form-group col-md-6">
+						<label class="default-label">Do</label>
+						<input type="text" class="timestamp1" name="End" value="" style="">
+					</div>
+				</div>
+
+			</section>
+			<div class="modal-footer">
+				<div class="row">
+					<div class="col-sm-6">
+						<div class="cancelModal" onclick="$('#NewEmployeeHoursModal').toggleClass('is-visible');">PREKLIČI</div>
+					</div>
+					<div class="col-sm-6 text-right">
+						<button type="submit" class="btn btn-primary">
+							IZPIS UR ZAPOSLENIH
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        $('.table').DataTable({
+            initComplete: function() {
+                $(this.api().table().container()).find('input').parent().wrap('<form>').parent().attr('autocomplete', 'off');
+            },
+            "order": [0, 'desc'],
+            "info": false,
+            "language": {
+                "emptyTable": "V tabeli ni zapisov",
+                "paginate": {
+                    next: '&#8594;', // or '→'
+                    previous: '&#8592;' // or '←' 
+                }
+            },
+            "pageLength": 50,
+        });
+    });
+</script>
+
+<script>
+    $('.select2').select2({
+        minimumResultsForSearch: Infinity
+    });
+</script>
+ 
+            </section>
+                
+            
+            <!-- HIDDEN GLOBAL INPUTS -->
+            <input type="hidden" value="379" id="UserID" style="">
+            <input type="hidden" value="https://moony.si" id="BASE_URL" style="">
+
+            <!-- MODEL DELETE ELEMENT -->
+            <div class="modal" id="DeleteModel">
+				<!--<div class="modal-overlay modal-toggle" onclick="deleteElementModel();"></div>-->
+				<div class="modal-wrapper modal-transition">
+					<div class="row">
+						<div class="col-sm-12">
+							<div class="modal-title modal-delete-icon">
+								<img src="https://moony.si/library/images/icons/delete-button.svg">
+                                <span>Izbriši izbrani element</span>
+								<a href="#modal-one" class="btn-close" aria-hidden="true" onclick="closeDeleteModel();">
+									<div>
+										×
+									</div>
+								</a>
+							</div>
+						</div>
+					</div>
+					<section>
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="remove-element-text">Ali ste prepričani za izbris?</div>
+							</div>
+						</div>
+					</section>
+					<div class="modal-footer">
+						<input type="hidden" id="DeleteID" style="">
+						<input type="hidden" id="DeleteTable" style="">
+						<input type="hidden" id="DeleteLocation" style="">
+						<input type="hidden" id="HardDelete" style="">
+						
+						<div class="row">
+							<div class="col-sm-6">
+								<div class="cancelModal" onclick="closeDeleteModel();">PREKLIČI</div>
+							</div>
+							<div class="col-sm-6 text-right">
+								<button id="DeleteButton" type="button" class="btn btn-primary" onclick="confirmdeleteModel();">
+									IZBRIŠI
+								</button>
+							</div>
+						</div>
+						<input type="hidden" id="deleteElement" style="">
+					</div>
+				</div>
+			</div>
+            
+        </div>
+        <script src="https://moony.si/cdn/dropzone/dropzone.js"></script>
+        <script src="https://moony.si/library/js/admin.js?revision=1777459266"></script>
+        <script>
+
+                                                            $("#fileUpload").dropzone({
+                                                                url: "https://moony.si/upload.php",
+                                                                addRemoveLinks: true,
+                                                                sending: function (file, xhr, formData) {
+                                                                    formData.append('ProductID', '');
+                                                                    setImageToPreview(file.name, 'https://moony.si', '');
+                                                                },
+                                                                removedfile: function (file) {
+                                                                    var name = file.name;
+                                                                    $.ajax({
+                                                                        type: 'POST',
+                                                                        url: 'https://moony.si/delete.php',
+                                                                        data: {id: name, ProductID: ''},
+                                                                        dataType: 'html'
+                                                                    });
+                                                                    var _ref;
+                                                                    return (_ref = file.previewElement) != null ? _ref.parentNode.removeChild(file.previewElement) : void 0;
+                                                                },
+
+                                                                init: function () {
+                                                                    thisDropzone = this;
+                                                                    $.getJSON('https://moony.si/getImages.php?ProductID=', function (data) {
+                                                                        $.each(data, function (index, val) {
+                                                                            console.log(val);
+                                                                            var mockFile = {name: val.Name, size: val.Size};
+                                                                            thisDropzone.options.addedfile.call(thisDropzone, mockFile);
+                                                                            thisDropzone.options.thumbnail.call(thisDropzone, mockFile, "https://moony.si/uploads//" + val.Name);
+
+                                                                            setImageToPreview(val.Name, 'https://moony.si', '');
+                                                                        });
+
+                                                                    }).fail(function (jqxhr, status, error) {
+                                                                        console.log('error', status, error)
+                                                                    }
+                                                                    );
+
+                                                                    $.getJSON('https://moony.si/getImages.php?ProductID=', function (data) {
+                                                                                    $.each(data, function (index, val) {
+                                                                                        console.log(val);
+                                                                                        var mockFile = {name: val.Name, size: val.Size};
+                                                                                        thisDropzone.options.addedfile.call(thisDropzone, mockFile);
+                                                                                        thisDropzone.options.thumbnail.call(thisDropzone, mockFile, "https://moony.si/uploads//" + val.Name);
+
+                                                                                        setImageToPreview(val.Name, 'https://moony.si', '');
+                                                                                    });
+
+                                                                                }).fail(function (jqxhr, status, error) {
+                                                                                    console.log('error', status, error)
+                                                                                }
+                                                                                );
+                                                                            }
+                                                                        });
+
+        </script>
+        
+        <script>
+            
+        $(".joditEditor").each(function (i, obj) {
+            new Jodit(obj, {
+                placeholder: '',
+                "askBeforePasteHTML": true,
+                "askBeforePasteFromWord": true,
+                "askBeforePasteHTML": false,
+                "toolbarButtonSize": "big",
+                zIndex: 100,
+                removeButtons: [
+                    "source",
+                    "brush",
+                    "image"
+                ],
+                buttons: ['bold', 'italic', '|', 'ul', 'ol', '|', 'font', 'fontsize', 'paragraph', '|', 'link', '|', 'left', 'center', 'right', 'justify', '|', 'undo', 'redo', '|', 'hr', 'eraser', 'fullsize'],
+            });
+        });
+        </script>
+        <script>
+            $('.timestamp').daterangepicker({
+                "singleDatePicker": true,
+                /*"timePicker": true,
+                 "timePicker24Hour": true,*/
+                "locale": {
+                    "format": "DD.MM.YYYY",
+                    "daysOfWeek": [
+                        "Ned",
+                        "Pon",
+                        "Tor",
+                        "Sre",
+                        "Čet",
+                        "Pet",
+                        "Sob"
+                    ],
+                    "monthNames": [
+                        "Januar",
+                        "Februar",
+                        "Marec",
+                        "April",
+                        "Maj",
+                        "Junij",
+                        "Julij",
+                        "Avgust",
+                        "September",
+                        "Oktober",
+                        "November",
+                        "December"
+                    ],
+                    "firstDay": 1
+                },
+                "linkedCalendars": false
+            }, function (start, end, label) {}
+            );
+	
+		$('.timestamp1').daterangepicker({
+                "singleDatePicker": true,
+                /*"timePicker": true,
+                 "timePicker24Hour": true,*/
+                "locale": {
+                    "format": "DD.MM.YYYY",
+                    "daysOfWeek": [
+                        "Ned",
+                        "Pon",
+                        "Tor",
+                        "Sre",
+                        "Čet",
+                        "Pet",
+                        "Sob"
+                    ],
+                    "monthNames": [
+                        "Januar",
+                        "Februar",
+                        "Marec",
+                        "April",
+                        "Maj",
+                        "Junij",
+                        "Julij",
+                        "Avgust",
+                        "September",
+                        "Oktober",
+                        "November",
+                        "December"
+                    ],
+                    "firstDay": 1
+                },
+                "linkedCalendars": false
+            }, function (start, end, label) {}
+            );
+        </script><div class="daterangepicker dropdown-menu single opensright"><div class="calendar left single" style="display: block;"><div class="daterangepicker_input"><input class="input-mini" type="text" name="daterangepicker_start" value="" style="display: none;"><i class="fa fa-calendar glyphicon glyphicon-calendar" style="display: none;"></i><div class="calendar-time" style="display: none;"><div></div><i class="fa fa-clock-o glyphicon glyphicon-time" style="display: none;"></i></div></div><div class="calendar-table"></div></div><div class="calendar right" style="display: none;"><div class="daterangepicker_input"><input class="input-mini" type="text" name="daterangepicker_end" value="" style="display: none;"><i class="fa fa-calendar glyphicon glyphicon-calendar" style="display: none;"></i><div class="calendar-time" style="display: none;"><div></div><i class="fa fa-clock-o glyphicon glyphicon-time" style="display: none;"></i></div></div><div class="calendar-table"></div></div><div class="ranges" style="display: none;"><div class="range_inputs"><button class="applyBtn btn btn-sm btn-success" disabled="disabled" type="button">Apply</button> <button class="cancelBtn btn btn-sm btn-default" type="button">Cancel</button></div></div></div><div class="daterangepicker dropdown-menu single opensright"><div class="calendar left single" style="display: block;"><div class="daterangepicker_input"><input class="input-mini" type="text" name="daterangepicker_start" value="" style="display: none;"><i class="fa fa-calendar glyphicon glyphicon-calendar" style="display: none;"></i><div class="calendar-time" style="display: none;"><div></div><i class="fa fa-clock-o glyphicon glyphicon-time" style="display: none;"></i></div></div><div class="calendar-table"></div></div><div class="calendar right" style="display: none;"><div class="daterangepicker_input"><input class="input-mini" type="text" name="daterangepicker_end" value="" style="display: none;"><i class="fa fa-calendar glyphicon glyphicon-calendar" style="display: none;"></i><div class="calendar-time" style="display: none;"><div></div><i class="fa fa-clock-o glyphicon glyphicon-time" style="display: none;"></i></div></div><div class="calendar-table"></div></div><div class="ranges" style="display: none;"><div class="range_inputs"><button class="applyBtn btn btn-sm btn-success" disabled="disabled" type="button">Apply</button> <button class="cancelBtn btn btn-sm btn-default" type="button">Cancel</button></div></div></div>
+    
+
+
+<script>
+    function loadNotifications() {
+        $.post("/application/ajax/admin/refreshNotif.php", {}, function (data, status) {
+
+            if (status == "success") {
+
+                var tagClass = data.tagClass;
+
+                $("#tagClass").removeClass("tag-green tag-red").addClass(tagClass);
+                $("#notifCount").text(data.notifCount);
+
+                $("#notification-list").html(data.notificationList);
+                $("#archive-list").html(data.archiveList);
+
+            }
+        }, "json");
+    }
+
+    setInterval(loadNotifications, 10000);
+</script>
+</body></html>
