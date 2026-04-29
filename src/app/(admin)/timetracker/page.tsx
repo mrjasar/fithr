@@ -8,13 +8,15 @@ import { formatDate } from "@/lib/utils";
 export default async function TimeTrackerPage({
   searchParams,
 }: {
-  searchParams: { y?: string; m?: string };
+  // Next.js 15 made searchParams an async Promise
+  searchParams: Promise<{ y?: string; m?: string }>;
 }) {
   const session = await getServerSession(authOptions);
   const companyId = session!.user.companyId;
   const now = new Date();
-  const year = Number(searchParams.y ?? now.getFullYear());
-  const month = Number(searchParams.m ?? now.getMonth() + 1);
+  const sp = await searchParams;
+  const year = Number(sp.y ?? now.getFullYear());
+  const month = Number(sp.m ?? now.getMonth() + 1);
 
   const start = new Date(Date.UTC(year, month - 1, 1));
   const end = new Date(Date.UTC(year, month, 1));
