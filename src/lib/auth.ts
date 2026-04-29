@@ -17,7 +17,7 @@ declare module "next-auth" {
 
 export const authOptions: NextAuthOptions = {
   session: { strategy: "jwt" },
-  pages: { signIn: "/login" },
+  pages: { signIn: "/login", error: "/auth/error" },
   providers: [
     CredentialsProvider({
       name: "credentials",

@@ -149,6 +149,30 @@ to the modern REST route it should land on.
 | Podpisnik | Signatory |
 | Kompetenca | Competence / certification |
 
+## Deploying to Vercel
+
+The Vercel build is fully automated. Once you set the env vars below and
+redeploy, the build will:
+
+1. `prisma generate`
+2. `prisma db push` — apply the schema to the connected Postgres
+3. Run the idempotent seed (creates `admin@demo.moony` / `demo1234`)
+4. `next build`
+
+If `DATABASE_URL` is unset, steps 2–3 are skipped and only the static
+landing page ships — no failed deploy.
+
+### Required environment variables
+
+| Variable | Where to get it |
+|---|---|
+| `DATABASE_URL` | Vercel → Storage → Postgres (auto-injected) — or Neon / Supabase |
+| `NEXTAUTH_SECRET` | `openssl rand -base64 32` |
+| `NEXTAUTH_URL` | Optional on Vercel — auto-detected |
+
+After the first deploy with these set, log in at `/login` with
+`admin@demo.moony` / `demo1234`.
+
 ## Roadmap
 
 1. Wire up the Planer (FullCalendar React + `@dnd-kit/core` for drag-drop)

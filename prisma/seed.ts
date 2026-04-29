@@ -1,22 +1,29 @@
 /**
- * Seed a demo tenant that mirrors the FIT VAROVANJE-style admin
- * we crawled at moony.si: 1 company, 1 admin user, a handful of
- * locations, the equipment list, public holidays, and an hour fond
- * for the current year.
+ * Idempotent seed: every record uses upsert with a stable ID so that
+ * `tsx prisma/seed.ts` can run on every Vercel build without duplicating
+ * data. Creates a demo company, an admin user, and enough lookup data
+ * to make the dashboard look populated.
  */
-import { PrismaClient, Role, ShiftType, AbsenceType } from "@prisma/client";
+import { PrismaClient, Role } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
+
+const COMPANY_ID = "00000000-0000-0000-0000-000000000001";
+const LOC_IDS = [
+  "00000000-0000-0000-0000-0000000000a1",
+  "00000000-0000-0000-0000-0000000000a2",
+  "00000000-0000-0000-0000-0000000000a3",
+];
 
 async function main() {
   const passwordHash = await bcrypt.hash("demo1234", 10);
 
   const company = await prisma.company.upsert({
-    where: { id: "00000000-0000-0000-0000-000000000001" },
+    where: { id: COMPANY_ID },
     update: {},
     create: {
-      id: "00000000-0000-0000-0000-000000000001",
+      id: COMPANY_ID,
       name: "DEMO VAROVANJE d.d.",
       address: "Mala ulica 1",
       postalCode: "1000",
@@ -28,7 +35,7 @@ async function main() {
 
   const admin = await prisma.user.upsert({
     where: { email: "admin@demo.moony" },
-    update: {},
+    update: { passwordHash },
     create: {
       email: "admin@demo.moony",
       passwordHash,
@@ -39,14 +46,12 @@ async function main() {
     },
   });
 
-  // Job role
   const varnostnik = await prisma.jobRole.upsert({
     where: { companyId_name: { companyId: company.id, name: "VARNOSTNIK" } },
     update: {},
     create: { companyId: company.id, name: "VARNOSTNIK" },
   });
 
-  // Equipment — same items the live tenant had
   for (const name of [
     "Orožje",
     "Plinski razpršilec",
@@ -60,10 +65,9 @@ async function main() {
     });
   }
 
-  // Locations
-  const loc1 = await prisma.location.create({
-    data: {
-      companyId: company.id,
+  const locationSeeds = [
+    {
+      id: LOC_IDS[0],
       name: "OKRAJNO SODIŠČE V LJUBLJANI - MALA ULICA 3",
       address: "Mala ulica 3, 1000 Ljubljana, Slovenija",
       businessUnit: "PE Ljubljana",
@@ -72,29 +76,44 @@ async function main() {
       longitude: 14.50769,
       sortOrder: 1,
     },
-  });
-  await prisma.location.create({
-    data: {
-      companyId: company.id,
+    {
+      id: LOC_IDS[1],
       name: "VELEPOSLANIŠTVO REPUBLIKE KOREJE",
       address: "Slovenska cesta 54, 1000 Ljubljana",
       businessUnit: "PE Ljubljana",
+      customerName: null,
       latitude: 46.05612,
       longitude: 14.50579,
       sortOrder: 2,
     },
-  });
-  await prisma.location.create({
-    data: {
-      companyId: company.id,
+    {
+      id: LOC_IDS[2],
       name: "AZILNI DOM - KOTNIKOVA",
       address: "Kotnikova ulica 8, 1000 Ljubljana",
       businessUnit: "PE Ljubljana",
+      customerName: null,
+      latitude: null,
+      longitude: null,
       sortOrder: 3,
     },
-  });
+  ];
 
-  // Hour fund — current year
+  for (const loc of locationSeeds) {
+    await prisma.location.upsert({
+      where: { id: loc.id },
+      update: {
+        name: loc.name,
+        address: loc.address,
+        businessUnit: loc.businessUnit,
+        customerName: loc.customerName,
+        latitude: loc.latitude,
+        longitude: loc.longitude,
+        sortOrder: loc.sortOrder,
+      },
+      create: { ...loc, companyId: company.id },
+    });
+  }
+
   const year = new Date().getFullYear();
   const monthlyHours = [168, 160, 184, 176, 168, 176, 184, 168, 176, 184, 168, 184];
   for (let m = 1; m <= 12; m++) {
@@ -105,7 +124,6 @@ async function main() {
     });
   }
 
-  // Slovenian public holidays (representative subset)
   const holidays = [
     [`${year}-01-01`, "Novo leto"],
     [`${year}-01-02`, "Novo leto"],
@@ -120,13 +138,18 @@ async function main() {
     [`${year}-12-25`, "Božič"],
     [`${year}-12-26`, "Dan samostojnosti in enotnosti"],
   ] as const;
+
+  // Holiday has no natural unique key in the schema, so use a stable
+  // synthetic uuid derived from companyId + date and upsert by id.
   for (const [date, name] of holidays) {
-    await prisma.holiday.create({
-      data: { companyId: company.id, date: new Date(date), name },
+    const id = holidayId(company.id, date);
+    await prisma.holiday.upsert({
+      where: { id },
+      update: { name },
+      create: { id, companyId: company.id, date: new Date(date), name },
     });
   }
 
-  // One demo employee linked to the admin user — so the dashboard isn't empty
   await prisma.employee.upsert({
     where: { userId: admin.id },
     update: {},
@@ -135,7 +158,7 @@ async function main() {
       companyId: company.id,
       personnelNumber: "0001",
       jobRoleId: varnostnik.id,
-      primaryLocationId: loc1.id,
+      primaryLocationId: LOC_IDS[0],
       businessUnit: "PE Ljubljana",
       dailyHours: 8,
       monthlyQuotaFixed: 176,
@@ -145,6 +168,23 @@ async function main() {
 
   console.log("Seeded.");
   console.log("Login: admin@demo.moony / demo1234");
+}
+
+// Deterministic v5-ish UUID from a string — keeps holiday rows stable
+// across re-seeds without needing a unique index in the schema.
+function holidayId(companyId: string, date: string): string {
+  const seed = `${companyId}:${date}`;
+  let h1 = 0x12345678,
+    h2 = 0x9abcdef0;
+  for (let i = 0; i < seed.length; i++) {
+    const c = seed.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761) >>> 0;
+    h2 = Math.imul(h2 ^ c, 1597334677) >>> 0;
+  }
+  const hex = (h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0"))
+    .padEnd(32, "0")
+    .slice(0, 32);
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 }
 
 main()
